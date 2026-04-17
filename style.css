@@ -1,0 +1,84 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f7f7f7;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+}
+
+.game-container {
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+#counter {
+    font-size: 28px;
+    font-weight: bold;
+    color: #e74c3c;
+    margin-bottom: 20px;
+}
+
+#target-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    user-select: none;
+}
+
+#target-image {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%; /* Fotoğrafı yuvarlak yapar */
+    object-fit: cover; /* Fotoğrafın oranını korur */
+    border: 5px solid #333;
+    transition: transform 0.05s;
+}
+
+/* Tokat anındaki sarsılma efekti */
+.slapped {
+    animation: shake 0.2s;
+}
+
+@keyframes shake {
+    0% { transform: scale(1); }
+    25% { transform: scale(0.9) rotate(-15deg); }
+    50% { transform: scale(1.1) rotate(15deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* 'ŞLAK!' yazısının stili */
+#slap-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background-color: rgba(255, 0, 0, 0.8);
+    color: white;
+    padding: 10px 20px;
+    font-size: 40px;
+    font-weight: bold;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none; /* Yazıya tıklanmasını engeller */
+}
+
+/* Tokat anında yazının görünmesini sağlayan sınıf */
+.show-effect {
+    animation: popOut 0.3s ease-out;
+}
+
+@keyframes popOut {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
